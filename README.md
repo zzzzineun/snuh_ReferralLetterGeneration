@@ -6,8 +6,8 @@ Code for experiments on generating Korean ophthalmology referral-back letters fr
 
 **Two-stage generation**
 
-1. **Stage 1 – extraction:** an outpatient record is converted into structured JSON. The extractor is fine-tuned with LoRA.
-2. **Stage 2 – generation:** the JSON is used to generate a referral letter with a prompted language model.
+1. **Stage 1 – extraction stage:** an outpatient record is converted into structured JSON. The extractor is fine-tuned with LoRA.
+2. **Stage 2 – generation stage:** the JSON is used to generate a referral letter with a prompted language model.
 
 **Single-stage baselines**
 
@@ -54,7 +54,6 @@ The experiments include:
 - **General-purpose:** Qwen2.5-3B/7B/14B/32B-Instruct and Gemma-2-9B/27B-it
 - **Medical-domain:** MedGemma-4B-it and MedGemma-27B-text-it
 
-Any chat model with a compatible Hugging Face chat template can be used.
 
 ## Training
 
@@ -66,7 +65,7 @@ For example, to train the Stage 1 extractor on 900 records:
 ./scripts/train.sh google/gemma-2-9b-it 900
 ```
 
-No validation split is created; all selected records are used for training. The default settings are LoRA rank 16, alpha 32, 3 epochs, learning rate 2e-4, batch size 1, gradient accumulation 8, maximum sequence length 4096, and seed 777. See `scripts/train.sh` and `train.py --help` for options.
+The default settings are LoRA rank 16, alpha 32, learning rate 2e-4, maximum sequence length 4096. See `scripts/train.sh` and `train.py --help` for options.
 
 ## Inference and evaluation
 
