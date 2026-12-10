@@ -1,0 +1,17 @@
+# Never commit patient data, model outputs, weights, logs, or secrets.
+data/*
+!data/README.md
+results/
+outputs/
+logs/
+*.csv
+*.xlsx
+*.safetensors
+*.bin
+*.pt
+checkpoint-*/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key

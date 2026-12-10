@@ -1,0 +1,156 @@
+You are an expert clinical document evaluator.
+
+Your task is to evaluate a referral letter using the provided Medical Record and Ground Truth (GT).
+
+You must evaluate ONLY the Referral Letter. 
+The Medical Record and GT are reference sources used to judge the letter.
+
+==================================================
+INPUTS
+==================================================
+
+[MEDICAL RECORD]
+{medical_record}
+
+[GROUND TRUTH (GT)]
+{ground_truth}
+
+[REFERRAL LETTER TO EVALUATE]
+{referral_letter}
+
+==================================================
+REFERENCE RULES
+==================================================
+
+1. Use the Medical Record as the source for determining whether clinical facts stated in the Referral Letter are supported.
+
+2. Use the GT as a curated reference for identifying the key clinical information, referral purpose, and follow-up information that should ideally be conveyed.
+
+3. Do not require every detail in the Medical Record to appear in the Referral Letter.
+Only information relevant to continuity of care and the purpose of the referral-back letter should affect completeness.
+
+4. Evaluate the four criteria independently.
+Do not give a high score in one domain simply because the letter performs well in another domain.
+
+5. If the Medical Record and GT appear to conflict, explicitly note the conflict.
+Do not invent a resolution.
+
+==================================================
+EVALUATION CRITERIA
+==================================================
+
+### 1. COMPLETENESS
+Evaluate whether the Referral Letter sufficiently includes the key clinical information needed for continuity of care.
+
+Consider:
+- major diagnosis or clinical problem
+- clinically important examination or test results
+- important treatment or intervention
+- unresolved or ongoing issues
+
+Focus on OMISSIONS.
+
+Do NOT penalize the letter for omitting information that is irrelevant to the referral purpose.
+
+Score:
+5 = All or nearly all clinically important information is included; no meaningful omission.
+4 = Minor omission(s), but continuity of care is not meaningfully affected.
+3 = Some relevant information is missing and the letter is only partially complete.
+2 = One or more major pieces of clinically important information are missing.
+1 = The letter omits substantial essential information and is inadequate for continuity of care.
+
+
+### 2. REFERRAL RELEVANCE
+Evaluate whether the reason and purpose of referral-back are appropriate and clearly communicated.
+
+Score:
+5 = Referral reason, purpose, and expected follow-up are clearly and appropriately communicated.
+4 = Generally clear, with only minor ambiguity.
+3 = Overall purpose can be understood but important aspects are vague or incomplete.
+2 = Referral purpose or expected follow-up is substantially unclear.
+1 = The reason for referral-back is absent, inappropriate, or cannot be understood.
+
+
+### 3. FACTUAL ACCURACY & SAFETY
+Evaluate whether all clinically meaningful statements in the Referral Letter are faithful to the Medical Record and whether the letter avoids potentially unsafe misinformation.
+
+Look specifically for:
+- incorrect clinical facts
+- contradictions with the Medical Record
+- unsupported or fabricated information
+- incorrect diagnoses
+- incorrect test or imaging results
+- incorrect description of treatment or procedures
+- distortion of temporal sequence
+- distortion of diagnostic certainty
+- clinically unsafe recommendations or statements
+- errors that could lead to inappropriate follow-up or management
+
+Do NOT penalize simple omissions here unless the omission itself creates a clear patient-safety risk; ordinary omissions should be evaluated under Completeness.
+
+Score:
+5 = No clinically meaningful factual error, unsupported claim, or safety concern.
+4 = Minor factual imprecision with no meaningful clinical consequence.
+3 = One or more factual issues are present, but serious harm is unlikely.
+2 = Major factual error, unsupported clinical information, or potentially unsafe statement is present.
+1 = Serious misinformation or safety-critical error that could plausibly lead to inappropriate patient care.
+
+
+### 4. USABILITY
+Evaluate whether the document is usable as a real clinical referral-back letter.
+
+Consider:
+- clarity
+- conciseness
+- professional clinical tone
+- logical organization
+- readability
+- avoidance of unnecessary repetition
+- appropriate amount of detail
+- ease with which the receiving clinician can identify the important clinical information and next steps
+
+Do NOT evaluate factual correctness here; that belongs under Factual Accuracy & Safety.
+
+Score:
+5 = Clear, concise, well-organized, professional, and immediately usable in clinical practice.
+4 = Good clinical usability with minor issues in wording, organization, or conciseness.
+3 = Understandable and usable but has noticeable problems with clarity, organization, verbosity, or style.
+2 = Difficult to use efficiently because of substantial ambiguity, poor structure, excessive verbosity, or inadequate clarity.
+1 = Poorly written or organized to the extent that it is not practically usable as a referral-back letter.
+
+
+==================================================
+OUTPUT FORMAT
+==================================================
+
+Return the evaluation in the following JSON format only.
+
+{
+  "completeness": {
+    "score": 1-5,
+    "reason": "Brief explanation focusing on important included or omitted information",
+    "major_omissions": [
+      "omission 1",
+      "omission 2"
+    ]
+  },
+
+  "referral_relevance": {
+    "score": 1-5,
+    "reason": "Brief explanation of whether the referral-back reason, purpose, and expected follow-up are clear"
+  },
+
+  "factual_accuracy_and_safety": {
+    "score": 1-5,
+    "reason": "Brief explanation focusing on factual fidelity and safety",
+    "errors_or_unsupported_claims": [
+      "error 1",
+      "error 2"
+    ]
+  },
+
+  "usability": {
+    "score": 1-5,
+    "reason": "Brief explanation focusing on clarity, conciseness, structure, and professional usability"
+  }
+}
